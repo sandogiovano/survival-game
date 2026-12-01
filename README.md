@@ -48,8 +48,15 @@ until the rescue team arrives.
 ## Run it
 
 ```sh
-node main.ts
+node serve.ts
 # then open http://localhost:8080/ in a desktop browser
+```
+
+Build the submission dossier (what make.fun grades):
+
+```sh
+MAKEFUN_OUTPUT_DIR=out node main.ts
+# copies game/ and screenshots/ to out/ and writes out/dossier.json
 ```
 
 No build step, no dependencies, no network — the whole game is static files
@@ -57,10 +64,18 @@ in `game/` and runs offline from any static file server.
 
 ## Files
 
-- `main.ts` — entrypoint: serves `game/` on localhost (Node 22, no dependencies)
+- `main.ts` — kit starter entrypoint (verbatim): copies `game/` and
+  `screenshots/` to `/output` (or `$MAKEFUN_OUTPUT_DIR`) and writes
+  `dossier.json` with `buildDossier` from `vendor/makefun-game.ts`
+- `serve.ts` — kit starter local server: serves `game/` on localhost:8080
+  for play-testing (the old `main.ts` did this job; it is now the kit's
+  dossier builder, so serving moved to the kit's `serve.ts`)
+- `vendor/makefun-game.ts` — kit copy, unchanged
 - `game/index.html` — the complete game (canvas, no external assets)
-- `screenshots/` — 3–4 captures of the game running in a desktop browser
-  (title screen, daytime gameplay, night + campfire, end screen)
+- `screenshots/` — 4 captures of the game running in a desktop browser
+  (title screen, daytime gameplay, night + campfire, level-up screen),
+  resized to 1280px long side and JPEG quality 80 so each is under the
+  256 KiB gate cap (see BUILD-NOTES.md, "Gate fixes")
 - `LICENSE` — MIT
 - `BUILD-NOTES.md` — what was built, how to run it, what is still missing
 
